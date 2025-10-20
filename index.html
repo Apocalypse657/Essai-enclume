@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L’Enclume Enchantée - Commande en ligne</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+  body {
+    margin:0;
+    padding:0;
+    font-family:'Crimson Text', serif;
+    background:#0d0d17;
+    color:#f0e6d2;
+  }
+
+  header {
+    text-align:center;
+    padding:2rem;
+    background:linear-gradient(to bottom,#2e2a3a,#1b1b2f);
+    border-bottom:2px solid #d4af37;
+  }
+
+  header h1 { font-family:'Cinzel', serif; font-size:3rem; color:#d4af37; margin-bottom:0.5rem; }
+  header p { font-style:italic; color:#cfc6ac; }
+  header .address { font-style:italic; color:#cfc6ac; margin-top:0.3rem; }
+
+  section { max-width:900px; margin:auto; padding:2rem; }
+  .item { display:flex; justify-content:space-between; align-items:center; margin:0.6rem 0; padding:0.4rem 0; border-bottom:1px dashed rgba(212,175,55,0.3);}
+  .item span { display:block; }
+  .name { font-weight:600; }
+  .details { font-size:0.9rem; color:#e6d8b7; }
+  .price { color:#d4af37; font-weight:600; }
+  button { margin-left:1rem; background:#d4af37; color:#0d0d17; border:none; padding:0.3rem 0.6rem; cursor:pointer; border-radius:5px; }
+  button:hover { background:#e6c558; }
+
+  #cart { margin-top:2rem; padding:1rem; border:2px solid rgba(212,175,55,0.3); border-radius:10px; background:rgba(255,255,255,0.03);}
+  #cart h2 { color:#d4af37; }
+  #total { font-weight:600; color:#d4af37; margin-top:0.5rem; }
+  #paypal-button { margin-top:1rem; padding:0.5rem 1rem; font-size:1rem; background:#ffc439; color:#111; border:none; cursor:pointer; border-radius:5px; }
+  #paypal-button:hover { background:#ffdd66; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🪄 L’Enclume Enchantée</h1>
+  <p>“Ici, le feu danse, le pain chante et la magie parfume l’air.”</p>
+  <p class="address">📍 12 Rue des Forgerons, 75001 Paris</p>
+</header>
+
+<section>
+
+<h2>✨ Menu</h2>
+
+<div class="item">
+  <span class="name">Soupe de la Lune Rousse</span>
+  <span class="details">Velouté de potiron et carottes rôties, parfumé aux herbes lunaires.</span>
+  <span class="price">10.90</span>
+  <button onclick="addToCart('Soupe de la Lune Rousse',10.90)">Ajouter</button>
+</div>
+
+<div class="item">
+  <span class="name">Burger du Dragon Noir</span>
+  <span class="details">Steak de bœuf fumé, cheddar doré, pain noir à la cendre magique.</span>
+  <span class="price">22.90</span>
+  <button onclick="addToCart('Burger du Dragon Noir',22.90)">Ajouter</button>
+</div>
+
+<div class="item">
+  <span class="name">Mousse du Crépuscule</span>
+  <span class="details">Mousse au chocolat noir, pointe de vanille des étoiles.</span>
+  <span class="price">9.50</span>
+  <button onclick="addToCart('Mousse du Crépuscule',9.50)">Ajouter</button>
+</div>
+
+<div class="item">
+  <span class="name">Potion du Lever d’Aube</span>
+  <span class="details">Jus d’agrumes frais et pétillants, touche magique.</span>
+  <span class="price">6.00</span>
+  <button onclick="addToCart('Potion du Lever d’Aube',6.00)">Ajouter</button>
+</div>
+
+<!-- Panier -->
+<div id="cart">
+  <h2>🛒 Panier</h2>
+  <ul id="cart-items"></ul>
+  <div id="total">Total: 0 €</div>
+  <button id="paypal-button" onclick="checkout()">Payer avec PayPal</button>
+</div>
+
+</section>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+  cart.push({name, price});
+  renderCart();
+}
+
+function renderCart() {
+  const cartItems = document.getElementById('cart-items');
+  cartItems.innerHTML = '';
+  let total = 0;
+  cart.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = `${item.name} - ${item.price.toFixed(2)} €`;
+    cartItems.appendChild(li);
+    total += item.price;
+  });
+  document.getElementById('total').textContent = 'Total: ' + total.toFixed(2) + ' €';
+}
+
+function checkout() {
+  if(cart.length === 0){
+    alert('Votre panier est vide !');
+    return;
+  }
+  let total = cart.reduce((sum,item) => sum + item.price,0);
+  let paypalUrl = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=VOTRE_EMAIL_PAYPAL&currency_code=EUR&amount=' + total.toFixed(2);
+  window.open(paypalUrl, '_blank');
+}
+</script>
+
+</body>
+  </html>
